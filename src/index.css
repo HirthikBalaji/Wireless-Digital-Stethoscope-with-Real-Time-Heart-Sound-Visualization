@@ -1,47 +1,176 @@
 :root {
+  /* Premium Medical Color Palette - More Sophisticated & Stable */
   --primary: #4f46e5;
-  --primary-glow: rgba(79, 70, 229, 0.4);
-  --bg-dark: #09090b;
+  --primary-bright: #6366f1;
+  --primary-glow: rgba(79, 70, 229, 0.25);
+  /* Reduced intensity */
+  --accent: #10b981;
+  --accent-glow: rgba(16, 185, 129, 0.25);
+  /* Reduced intensity */
+  --danger: #ef4444;
+  --danger-glow: rgba(239, 68, 68, 0.25);
+  /* Reduced intensity */
+
+  /* Rich Dark Backgrounds */
+  --bg-darker: #09090b;
+  --bg-dark: #121214;
   --bg-card: #18181b;
+  --bg-hover: #212124;
+
+  /* Precision Typography */
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
-  --accent: #10b981;
+  --text-muted: #64748b;
+
+  /* Glassmorphism & Borders */
+  --glass-bg: rgba(24, 24, 27, 0.85);
+  /* Slightly more opaque for stability */
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --card-border: rgba(255, 255, 255, 0.04);
+
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2rem;
+
+  /* Standardized Transition Timings */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  cursor: default;
 }
 
 body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  background-color: var(--bg-dark);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-darker);
   color: var(--text-primary);
-  overflow-x: hidden;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4,
+h5,
+.font-display {
   font-family: 'Outfit', sans-serif;
+  letter-spacing: -0.02em;
 }
 
+/* Premium Utility Classes - No Shaking */
 .glass {
-  background: rgba(24, 24, 27, 0.8);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 1rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  transition: var(--transition-normal);
 }
 
-.glow-shadow {
-  box-shadow: 0 0 20px var(--primary-glow);
+.glass-hover:hover {
+  background: rgba(30, 30, 34, 0.95);
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+  /* More subtle movement */
 }
 
+/* Stable Glows - No Animation */
+.glow-blue {
+  box-shadow: 0 8px 32px var(--primary-glow);
+}
+
+.glow-green {
+  box-shadow: 0 8px 32px var(--accent-glow);
+}
+
+.glow-red {
+  box-shadow: 0 8px 32px var(--danger-glow);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.medical-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Transitions */
+.transition-standard {
+  transition: var(--transition-normal);
+}
+
+/* Buttons */
 button {
   cursor: pointer;
-  transition: all 0.2s ease;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  transition: var(--transition-normal);
 }
 
-button:active {
-  transform: scale(0.98);
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 4px 12px var(--primary-glow);
+}
+
+.btn-primary:hover {
+  background: var(--primary-bright);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px var(--primary-glow);
+}
+
+/* Remove Pulse Shaking - Replace with smooth opacity if needed */
+@keyframes smooth-fade {
+  0% {
+    opacity: 0.4;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-stable-pulse {
+  animation: smooth-fade 2s infinite alternate ease-in-out;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-darker);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-hover);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Responsive Overrides */
+@media (max-width: 768px) {
+  :root {
+    --radius-lg: 1rem;
+    --radius-xl: 1.5rem;
+  }
 }
